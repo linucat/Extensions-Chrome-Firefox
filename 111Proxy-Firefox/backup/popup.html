@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 10px;
+      font-family: sans-serif;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #0060df;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003eaa;
+    }
+
+    button#btnDisconnect {
+      background-color: #d70022;
+      margin-top: 5px;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: green;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <h3>Cấu hình Proxy</h3>
+  <label>Nhập (ip:port:user:pass):</label>
+  <input type="text" id="proxyInput" placeholder="192.168.1.1:8080:user:pass">
+
+  <button id="btnApply">Áp dụng Proxy</button>
+  <button id="btnDisconnect">Tắt Proxy</button>
+
+  <div id="status" class="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

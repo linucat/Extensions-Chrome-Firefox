@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>111Proxy</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --secondary: #ffb045;
+      --secondary-text: #92400e;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      /* Màu xanh lá nổi bật cho trạng thái Active */
+      --active-green: #22c55e; 
+      --bg: #f8fafc;
+      --text: #334155;
+      --border: #cbd5e1;
+      --white: #ffffff;
+    }
+
+    body {
+      width: 340px;
+      padding: 0;
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--white) 0%, #eff6ff 100%);
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-area img { width: 32px; height: 32px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+
+    /* Language Toggle with Emoji */
+    #langToggle {
+        font-size: 13px; cursor: pointer; color: #475569; font-weight: 600;
+    }
+
+    /* Tabs */
+    .tabs { display: flex; background: var(--white); border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: 600; font-size: 13px; color: #64748b; transition: 0.2s; border-bottom: 2px solid transparent;
+    }
+    .tab-btn:hover { background-color: #f1f5f9; color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--secondary); }
+    .tab-content { display: none; padding: 20px; }
+    .tab-content.active { display: block; }
+
+    /* Status Badge - Updated for prominence */
+    .status-container { text-align: center; margin-bottom: 15px; }
+    .status-badge {
+      font-size: 12px; font-weight: 700; padding: 8px 20px; border-radius: 30px;
+      background-color: #e2e8f0; color: #64748b; display: inline-block;
+      transition: all 0.3s ease;
+    }
+    /* Trạng thái nổi bật khi Active */
+    .status-badge.active {
+      background-color: var(--active-green);
+      color: white;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4); /* Đổ bóng xanh lá */
+      transform: translateY(-1px);
+    }
+
+    /* Forms */
+    .input-group { margin-bottom: 15px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #475569; text-transform: uppercase; }
+    select, textarea {
+      width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; background: var(--white); font-family: 'Consolas', monospace; font-size: 13px;
+    }
+    select { padding: 8px; }
+    textarea { height: 80px; padding: 10px; resize: none; color: #0f172a; }
+    textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); }
+
+    /* Buttons */
+    .profile-row { display: flex; gap: 8px; }
+    .profile-row select { flex: 1; font-family: sans-serif; }
+    .btn-icon { padding: 8px 12px; cursor: pointer; background: var(--white); border: 1px solid var(--border); border-radius: 6px; }
+    .btn-icon:hover { background: #f1f5f9; }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .main-btn {
+      padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+    }
+    .btn-connect { background-color: var(--primary); color: white; box-shadow: 0 4px 6px -1px rgba(29, 78, 216, 0.3); }
+    .btn-connect:hover { background-color: var(--primary-hover); }
+    .btn-disconnect { background-color: var(--danger); color: white; }
+    .btn-disconnect:hover { background-color: var(--danger-hover); }
+
+    /* About Tab */
+    .about-box { text-align: center; color: #64748b; font-size: 13px; line-height: 1.6; }
+    .about-box strong { color: var(--primary); }
+    .link-btn {
+      display: block; margin-top: 10px; background: white; color: var(--text); text-decoration: none; padding: 10px; border-radius: 6px; font-weight: bold; transition: 0.2s; border: 1px solid var(--border);
+    }
+    .link-btn.primary-link { background: var(--secondary); color: var(--secondary-text); border: none; }
+    .link-btn:hover { opacity: 0.9; background-color: #f1f5f9; }
+    .link-btn.primary-link:hover { background-color: #eab308; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-area">
+      <img src="img/logo.png" alt="111Proxy">
+      <h1>111Proxy</h1>
+    </div>
+    <div id="langToggle">🇺🇸 EN / 🇻🇳 VI</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab-btn active" data-tab="home" data-i18n="tabHome">Home</div>
+    <div class="tab-btn" data-tab="about" data-i18n="tabAbout">About</div>
+  </div>
+
+  <div id="home" class="tab-content active">
+    <div class="status-container">
+      <span id="statusBadge" class="status-badge">Direct Connection</span>
+    </div>
+
+    <div class="input-group">
+      <label data-i18n="profiles">Saved Profiles</label>
+      <div class="profile-row">
+        <select id="profileSelect">
+          </select>
+        <button id="btnSaveProfile" class="btn-icon" title="Save">💾</button>
+        <button id="btnDeleteProfile" class="btn-icon" title="Delete">🗑️</button>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>HTTP Proxy Details (IP:Port:User:Pass)</label>
+      <textarea id="proxyInput" placeholder="IP:Port:User:Pass&#10;(Only HTTP supported)"></textarea>
+    </div>
+
+    <div class="actions">
+      <button id="btnDisconnect" class="main-btn btn-disconnect" data-i18n="disconnect">DISCONNECT</button>
+      <button id="btnConnect" class="main-btn btn-connect" data-i18n="connect">CONNECT</button>
+    </div>
+  </div>
+
+  <div id="about" class="tab-content">
+    <div class="about-box">
+      <img src="img/logo.png" style="width: 64px; margin-bottom: 10px;">
+      <p><strong>111Proxy Extension v2.1</strong></p>
+      <p data-i18n="aboutDesc">The easiest way to switch HTTP proxy and hide your IP address. Optimized for Speed & Security.</p>
+      
+      <a href="https://111proxy.com" target="_blank" class="link-btn primary-link">
+        🌐 Visit 111Proxy.com
+      </a>
+      
+      <a href="#" id="chromeStoreLink" class="link-btn" target="_blank">
+        🛒 <span data-i18n="chromeStoreBtn">Chrome Web Store</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

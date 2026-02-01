@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "111Proxy - Free Proxy Switcher & IP Changer",
+  "version": "1.0",
+  "description": "Best Proxy Manager for Chrome. Change IP, Hide Identity, Auto Block WebRTC Leak. Support HTTP/HTTPS. Secure & Fast with 111Proxy.",
+  "permissions": [
+    "proxy",
+    "storage",
+    "webRequest",
+    "webRequestAuthProvider",
+    "privacy"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "111Proxy Switcher",
+    "default_icon": "img/logo.png"
+  },
+  "icons": {
+    "16": "img/logo16.png",
+    "48": "img/logo48.png",
+    "128": "img/logo128.png"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Simple Proxy Changer",
+  "version": "1.0",
+  "description": "Thay đổi proxy theo định dạng ip:port:user:pass",
+  "permissions": [
+    "proxy",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ],
+  "browser_action": {
+    "default_icon": {
+      "48": "img/logo48.png"
+    },
+    "default_title": "Cấu hình Proxy",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  }
+}
